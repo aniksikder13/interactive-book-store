@@ -1,8 +1,6 @@
-import { getData } from "./localstorage-manager.js";
 const tableBody = document.querySelector('#book-table-body')
 
-export function loadBookTable(){
-    const data = getData('book_data')
+export function loadBookTable(data){
     tableBody.innerHTML=''
     if(data && data?.length > 0) {
         data.forEach(element => {

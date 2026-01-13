@@ -7,7 +7,8 @@ const createBookForm = document.getElementById('create-book-form');
 createBookForm.addEventListener('submit', event=> {
     event.preventDefault()
     createData(createBookForm)
-    loadBookTable()
+    const data = getData('book_data')
+    loadBookTable(data)
 })
 
 // Close modal
@@ -22,9 +23,22 @@ document.querySelector('#book-table-body').addEventListener('click', event => {
         let data = getData('book_data')
         data = data.filter(item => item.id !== +nodeId)
         localStorage.setItem('book_data', JSON.stringify(data))
-        loadBookTable()
+        loadBookTable(data)
     }
 })
 
+// Search book
+document.querySelector('#search').addEventListener('input', event => {
+    const data = getData('book_data') ?? []
+
+    setTimeout(()=>{
+        const filterData = data.filter(item => item.book_name.toLowerCase().includes(event.target.value.toLowerCase()))
+        loadBookTable(filterData)
+    },500)
+})
+
 // Initial first laod
-window.onload = () => loadBookTable()
+window.onload = () => {
+    let data = getData('book_data')
+    loadBookTable(data)
+}
