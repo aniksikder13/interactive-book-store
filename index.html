@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+        >
+        <title>Book Store</title>
+    </head>
+    <body>
+        <main class="container">
+            <div class="grid">
+                <div>
+                    <h1>Book Store</h1>
+                    <p>Welcome to the Book Store application!</p>
+                </div>
+                <form id="search-book-form" style="padding-top: 30px;">
+                    <input
+                        type="search"
+                        name="search"
+                        placeholder="Search"
+                        aria-label="Search"
+                        />
+                </form>
+            </div>
+            <hr />
+    
+            <h4>Add New Book</h4>
+            <form id="create-book-form">
+                <div class="grid">
+                    <div>
+                        <label for="book_name">Book Name:</label>
+                        <input type="text" name="book_name" required>
+                    </div>
+
+                    <div>
+                        <label for="author">Author:</label>
+                        <input type="text" name="author" required >
+                    </div>
+                    <div style="padding-top: 42px;">
+                        <button type="submit">Add Book</button>
+                    </div>
+                </div>
+            </form>
+            <table class="striped">
+            <thead>
+                <tr>
+                <th scope="col">Book name</th>
+                <th scope="col">Author</th>
+                <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="book-table-body">
+                <td colspan="4" style="color: blueviolet;">No Book added yet.</td>
+            </tbody>
+            </table>
+        </main>
+
+        <script type="module" src="/scripts/main.js"></script>
+    </body>
+</html>
