@@ -25,3 +25,4 @@ export function createData(form){
 
     localStorage.setItem('book_data', JSON.stringify(data))
 }
+

@@ -4,7 +4,7 @@ const tableBody = document.querySelector('#book-table-body')
 export function loadBookTable(){
     const data = getData('book_data')
     tableBody.innerHTML=''
-    if(data) {
+    if(data && data?.length > 0) {
         data.forEach(element => {
             const row = document.createElement('tr')
             row.innerHTML = `
