@@ -5,8 +5,10 @@ export function createData(form){
 
     // Extract data from input nodes
     const result = {}
+    result['id'] = Date.now()
     for(const input of inputs){
         result[input.name] = input.value.trim()
+        input.value=''
     }
 
     // get data from localstorage
